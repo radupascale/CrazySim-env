@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  gz-garden-ubuntu:
+    build: .
+    
+    image: custom/gz-garden:ubuntu22.04
+    container_name: gz_garden_custom
+    
+    privileged: true
+    
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./CrazySim:/app/data/CrazySim
+      - ./scripts:/app/data/scripts
+      
+    stdin_open: true
+    tty: true
