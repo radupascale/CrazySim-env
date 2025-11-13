@@ -17,6 +17,7 @@ This steps in `setup.sh` are EPHEMERAL (ie. you have to redo them everytime you 
 
 ```bash
 
+xhost +local:docker
 # The build flag is only needed the first time you run the container
 docker compose up --build -d
 
