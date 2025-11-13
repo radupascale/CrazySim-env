@@ -33,7 +33,7 @@ After that, you can test that it works by running from one terminal the script t
 ```bash
 
 cd /app/data/CrazySim/crazyflie-firmware
-bash tools/crazyflie-simulation/simulator_files/gazebo/launch/sitl_singleagent.sh -m crazyflie -x 0 -y 0
+bash tools/crazyflie-simulation/simulator_files/gazebo/launch/sitl_singleagent.sh -m x500 -x 0 -y 0
 
 ```
 
