@@ -29,4 +29,14 @@ RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/p
 RUN apt-get update
 RUN apt-get install -y gz-garden
 
+RUN apt-get update && apt-get install -y nano vim
+# Avoid running as sudo
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -g $GID pxdev && \
+    useradd -u $UID -g $GID -m -s /bin/bash pxdev
+
+USER pxdev
+WORKDIR /home/pxdev
+
 CMD ["bash"]

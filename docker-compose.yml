@@ -2,8 +2,11 @@ version: '3.8'
 
 services:
   gz-garden-ubuntu:
-    build: .
-    
+    build:
+      context: .
+      args:
+        UID: "${UID}"
+        GID: "${GID}"
     image: custom/gz-garden:ubuntu22.04
     container_name: gz_garden_custom
     
@@ -15,8 +18,8 @@ services:
       
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      - ./CrazySim:/app/data/CrazySim
-      - ./scripts:/app/data/scripts
-      
+      - ./CrazySim:/home/pxdev/CrazySim
+      - ./scripts:/home/pxdev/scripts
+      - ./crazyflie-clients-python:/home/pxdev/crazyflie-clients-python
     stdin_open: true
     tty: true
