@@ -21,5 +21,8 @@ services:
       - ./CrazySim:/home/pxdev/CrazySim
       - ./scripts:/home/pxdev/scripts
       - ./crazyflie-clients-python:/home/pxdev/crazyflie-clients-python
+      - ./drone-parameters:/home/pxdev/drone-parameters
     stdin_open: true
     tty: true
+    devices:
+      - /dev/input:/dev/input
